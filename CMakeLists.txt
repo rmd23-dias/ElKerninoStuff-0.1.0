@@ -6,11 +6,14 @@ project(${basename} C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-if(NOT DEFINED ENV{PS5SDK})
-    message(FATAL_ERROR "Set PS5SDK to the root of the PS5Dev/PS5SDK checkout")
+if(NOT DEFINED D_PS5SDK)
+    if(DEFINED ENV{PS5SDK})
+        set(D_PS5SDK "$ENV{PS5SDK}")
+    else()
+        message(FATAL_ERROR "Set PS5SDK to the root of the PS5Dev/PS5SDK checkout")
+    endif()
 endif()
 
-set(D_PS5SDK "$ENV{PS5SDK}")
 set(D_CWD "${CMAKE_CURRENT_SOURCE_DIR}")
 
 include_directories(SYSTEM "${D_PS5SDK}")
