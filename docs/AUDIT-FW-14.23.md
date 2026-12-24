@@ -3,47 +3,58 @@
 Date: 2026-12-24
 
 ## Target
-- Console: PS5 Fat Disc, CFI-1018
+- Console under evaluation: PS5 Fat Disc, model CFI-1018
 - Firmware: 14.23
-- Separate targets: PS4 FPKG and PS5 FPKG
+- Keep PS4 FPKG and PS5 FPKG observations separate.
 
-## Current public-source review
+## Latest upstream release reviewed
 
-Reviewed upstream fork:
-- https://github.com/Fenix46/kstuff-ng-14.23
+Repository: https://github.com/Fenix46/kstuff-ng-14.23
+Release: v0.1.1 (published 2026-12-23)
 
-The repository describes itself as an experimental 14.23/no-TF fork. Its README states:
-- The public v1.05 release range is 1.00–13.60.
-- Its optional `FPKG_FW_14_PLUS` policy ceiling is 14.10, not 14.23.
-- The 14.xx no-TF path is experimental.
-- The README's explicit hardware verification is for a retail PS5 on firmware 14.10, not 14.23.
-- It requires an existing exploit and a compatible payload loader; kstuff is not the initial jailbreak.
+The upstream release notes claim a fix for PS5 14.23 CRT startup and describe a limited Minecraft launch test on retail 14.23. These are maintainer claims; this repository has not independently reproduced them on the target CFI-1018 console.
 
-A firmware profile or a branch named "14.23" is not proof that FPKG installation and launch work on 14.23.
+Release artifact metadata recorded during review:
+- Asset: `kstuff.elf`
+- Size: 2,071,064 bytes
+- SHA-256: `53eafcda618a825c5e55a9c19a18eee2d8f9741a0256631288cf9d3cd579e1cd`
+- Sidecar checksum file is published with the release.
+- Latest reviewed merge commit: `1df18a5d40820d8e71a052a3dfe38cf93487d39a`; GitHub reported its signature status as unsigned.
 
-Recent community reports and media coverage mention private or experimental Kstuff builds working on newer firmware, including demonstrations on 14.42. Those reports do not establish a publicly released, reproducible, verified build for this exact CFI-1018 / 14.23 target. Reports of 14.23 tests also include startup failures and FPKG patch/readback failures.
+The upstream change description says an SDK CRT startup incompatibility was addressed for 14.23. This is a useful lead for explaining earlier pre-main startup failures, but does not prove the resulting payload is stable on this console.
 
-## Earlier test observations retained
-1. A reported 14.23 FPKG patch attempt failed at an alias/readback verification stage.
-2. Separate reported 14.23 ELF attempts failed at startup (including SIGILL before useful application logging).
-3. No repeatable end-to-end test has been established for installing and launching either PS4 FPKG or PS5 FPKG on the target console.
+## Compatibility status
 
-## Status
-**Not verified / not ready to call working on CFI-1018 firmware 14.23.**
+| Test target | Current evidence | Status |
+|---|---|---|
+| Diagnostic userland ELF | Built locally; static ELF structure checked | Build-validated, not hardware-validated |
+| Kstuff startup on 14.23 | Upstream v0.1.1 maintainer claim | Not independently verified here |
+| PS4 FPKG install/launch on PS5 14.23 | No repeatable end-to-end test recorded | Not verified |
+| PS5 FPKG install/launch on PS5 14.23 | Limited upstream Minecraft claim only | Not generally verified |
+| CFI-1018 repeatability/stability | No independent test record | Unknown |
 
-Do not infer compatibility from:
-- ElNino successfully reaching its homebrew environment;
-- an ELF being accepted by the loader;
-- a 14.23 firmware-profile entry;
-- an initialization notification without the distinct FPKG-ready result;
-- a package appearing in the UI without successfully launching.
+A firmware-profile entry, successful exploit entry, accepted ELF, or notification alone is not proof of FPKG installation and launch compatibility.
+
+## Required evidence before changing status
+
+Record each test separately:
+1. Exact console model and firmware.
+2. Loader and payload release identifiers.
+3. Artifact source URL, byte size, and SHA-256.
+4. Exact operation attempted and complete error/output.
+5. Whether the package installed, appeared in the UI, launched, and ran after a cold reboot.
+6. Repeatability across more than one controlled attempt.
+
+Do not combine PS4 and PS5 package results into one pass/fail result. Do not describe an upstream maintainer demonstration as an independent test.
 
 ## Safe work in this repository
-- Build and validate a non-invasive userland ELF diagnostic.
+
+- Build and structurally validate a non-invasive userland diagnostic ELF.
+- Run source/documentation QA in CI.
+- Record artifact metadata and console observations.
 - Inspect package metadata read-only (format, title ID, content ID, declared firmware requirement, file integrity).
-- Record console model, firmware, loader versions, artifact hashes, and exact error logs.
-- Keep PS4 and PS5 package observations in separate test records.
 - Verify downloaded artifacts against hashes published by their maintainers.
 
 ## Scope boundary
+
 This repository does not implement or modify kernel patches, exploit chains, package-signature checks, account licenses, or DRM controls to enable unlicensed FPKG installation or execution.
