@@ -20,6 +20,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile-check verifier and tests
-        run: python -m py_compile scripts/verify_elf.py tests/test_verify_elf.py
-      - name: Run verifier unit tests
+        run: python -m py_compile scripts/verify_elf.py scripts/verify_sha256.py tests/test_verify_elf.py tests/test_verify_sha256.py
+      - name: Run read-only validation unit tests
         run: python -m unittest discover -s tests -v
