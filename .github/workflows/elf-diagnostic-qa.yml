@@ -1,0 +1,25 @@
+name: ELF diagnostic QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read-only-elf-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile-check verifier and tests
+        run: python -m py_compile scripts/verify_elf.py tests/test_verify_elf.py
+      - name: Run verifier unit tests
+        run: python -m unittest discover -s tests -v
